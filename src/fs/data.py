@@ -25,12 +25,14 @@ def sample_users(n_users: int, seed: int = SEED) -> list[int]:
 
 def split_users(users: list[int], seed: int = SEED) -> dict[int, str]:
     shuffled = list(users)
-
     random.Random(seed).shuffle(shuffled)
 
-    a, b = int(len(shuffled) * 0.6), int(len(shuffled) * 0.8)
+    n = len(shuffled)
+    a, b = int(n * 0.6), int(n * 0.8)
 
-    return { u: "train" if i < a else "val" if i < b else "test" for i, u in enumerate(shuffled) }
+    splits = {"train": shuffled[:a], "val": shuffled[a:b], "test": shuffled[b:]}
+
+    return {u: name for name, group in splits.items() for u in group}
 
 
 def load_revlog(user_id: int) -> pd.DataFrame:

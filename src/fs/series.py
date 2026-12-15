@@ -15,7 +15,7 @@ COLUMNS = [
 
 
 def collapse_same_day(revlog: pd.DataFrame) -> pd.DataFrame:
-    ordered = revlog.sort_values("day_offset")
+    ordered = revlog.sort_values("day_offset", kind="stable")
 
     return ordered.drop_duplicates(["card_id", "day_offset"], keep="first")
 

@@ -13,7 +13,7 @@ BASE_DATE = datetime(2000, 1, 1, tzinfo=timezone.utc)
 
 
 def to_series(cards: pd.DataFrame) -> np.ndarray:
-    """(n_cards, 2 canais, N passos)"""
+    """(n_cards, 2 canais (nota e intervalo de tempo), N passos)"""
     return np.stack([cards[RATING_COLS].to_numpy(float), cards[INTERVAL_COLS].to_numpy(float)], axis=1)
 
 
